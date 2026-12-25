@@ -1,0 +1,18 @@
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{background:#120c1e;color:#d8d4f0;font:13px/1.4 ui-monospace,Consolas,monospace;overflow:hidden;overscroll-behavior:none}
+.game{position:fixed;inset:0 0 34px;display:flex;flex-direction:column}
+.screen{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+canvas{display:block;image-rendering:pixelated;touch-action:manipulation;background:#000}
+footer{position:fixed;inset:auto 0 0;height:34px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 12px;background:#1d1432;padding-bottom:env(safe-area-inset-bottom)}
+footer a,footer button{color:#ffe08a;background:none;border:0;font:inherit;text-decoration:none;cursor:pointer;padding:6px 4px;white-space:nowrap}
+footer a:hover,footer button:hover{text-decoration:underline}:focus-visible{outline:2px solid #ffe08a;outline-offset:2px}
+.pad{display:none;user-select:none;-webkit-user-select:none;touch-action:none;justify-content:space-between;align-items:flex-end;padding:10px 14px 22px;-webkit-touch-callout:none}
+.pad div{display:flex;gap:10px;align-items:flex-end}
+.pad i{font-style:normal;font-weight:700;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:#3a3358;color:#fff;border:3px solid #6a62a0;font-size:13px;touch-action:none}
+.pad .l i{border-radius:16px;font-size:24px}.pad .a{background:#8a2a48;border-color:#e0607c}.pad .j{background:#23607a;border-color:#5cc0e0}.pad .s{background:#8a5a18;border-color:#ffc04a;width:58px;height:58px;font-size:11px}
+.pad i.on{filter:brightness(1.5);transform:translateY(2px)}
+.touch .pad{display:flex}.touch .keys{display:none}
+@media (max-width:720px){.keys{display:none}}
+@media (max-width:420px){.pad{padding-inline:8px}.pad div{gap:6px}.pad i{width:64px;height:64px}}
+@media (orientation:landscape){.touch .pad{position:absolute;inset:auto 0 0;pointer-events:none;padding-bottom:12px;opacity:.72}.touch .pad i{pointer-events:auto}}
+@media (orientation:portrait){.touch .screen{align-items:center}.touch .pad{padding-bottom:60px}}

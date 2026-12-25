@@ -5,11 +5,11 @@ import { Cutscene, Title, type Actor, type Script } from '../../engine/story';
 import { Ent, Level, heart, type Hero } from '../../engine/level';
 import { spr, white } from '../../engine/paint';
 import { FEET } from '../../engine/people';
-import { cast, closeup, faces, loadFaces, who } from '../cast';
+import { FLACK, cast, closeup, faces, loadFaces, who } from '../cast';
 import * as A from './art'; import * as M from './songs';
 
 const doc = cast.flack, team = [cast.nurseA, cast.tech, cast.nurseB] as const;
-const FLACK = who('DR. FLACK', faces.flack), PHONE = who('HOSPITAL'), BUG = who('KING SUPERBUG', closeup(A.boss[0], 12, 4, 60, '#3a1a4a')), NURSE = who('NURSE', closeup(cast.nurseA.idle));
+const PHONE = who('HOSPITAL'), BUG = who('KING SUPERBUG', closeup(A.boss[0], 12, 4, 60, '#3a1a4a')), NURSE = who('NURSE', closeup(cast.nurseA.idle));
 const CX = W / 2;
 
 const title = () => { audio.play(M.drive); const cars = [0, 1, 2, 3, 4].map(A.porsche); return new Title((g, t) => {

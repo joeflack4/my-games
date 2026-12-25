@@ -60,7 +60,7 @@ The same idea inside Minecraft: talk to Wisp, a small helper, in chat ("wisp, bu
 | File | What it gives a game |
 |---|---|
 | `core.ts` | 60 steps a second at 384x216, sharp scaling, keyboard, gamepad and touch input, pixel text, fades |
-| `paint.ts` | A pixel painter. All art except the portraits is drawn in code, then shaded and outlined the same way, so everything matches |
+| `paint.ts` | A pixel painter. All art except the two dogs' portraits is drawn in code, then shaded and outlined the same way, so everything matches |
 | `people.ts`, `dogs.ts` | One adjustable person and one adjustable dog, with every pose. A new character is one line of options |
 | `level.ts` | Physics, camera, layered backgrounds, player, five ready-made enemy behaviours, pickups, checkpoints, boss bar |
 | `story.ts` | Title screens, and cutscenes written as a simple list of steps |

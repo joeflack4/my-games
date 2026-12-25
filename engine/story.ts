@@ -3,7 +3,7 @@ import { H, W, clock, input, panel, text, wrap, type Scene } from './core';
 import { spr, type Img } from './paint';
 import { sfx } from './audio';
 export type Script = Generator<void, void, void>;
-export interface Speaker { name: string; face?: Img; voice?: string }
+export interface Speaker { name: string; face?: Img; voice?: string; /** Animated face, instead of `face`. */ anim?: (talking: boolean, t: number) => Img }
 interface Box { who?: Speaker; lines: string[]; n: number; total: number; hold: number }
 
 export class Story {
@@ -24,7 +24,7 @@ export class Story {
   }
   draw(g: CanvasRenderingContext2D) {
     const b = this.box; if (!b) return; const h = 60, y = H - h - 5, x = 6; panel(g, x, y, W - 12, h); let tx = x + 10;
-    if (b.who?.face) { g.fillStyle = '#1d1230'; g.fillRect(x + 6, y + 5, 50, 50); g.drawImage(b.who.face, x + 7, y + 6, 48, 48); tx = x + 64; }
+    if (b.who?.face) { g.fillStyle = '#1d1230'; g.fillRect(x + 6, y + 5, 50, 50); g.drawImage(b.who.anim?.(b.n < b.total, clock()) ?? b.who.face, x + 7, y + 6, 48, 48); tx = x + 64; }
     if (b.who) text(g, b.who.name, tx, y + 7, { c: '#ffd860' }); let n = Math.floor(b.n), ly = y + (b.who ? 21 : 12);
     for (const l of b.lines) { text(g, l.slice(0, n), tx, ly); n = Math.max(0, n - l.length); ly += 12; } if (b.n >= b.total && clock() % 40 < 24) text(g, 'v', W - 22, y + h - 12, { c: '#ffd860' });
   }

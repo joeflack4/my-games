@@ -2,7 +2,8 @@
 import { people, type Look } from '../engine/people';
 import { dogs } from '../engine/dogs';
 import type { Speaker } from '../engine/story';
-import flack from './assets/face-flack.png'; import bentley from './assets/face-bentley.png'; import pixie from './assets/face-pixie.png';
+import { flackAnim, flackStill } from './portrait';
+import bentley from './assets/face-bentley.png'; import pixie from './assets/face-pixie.png';
 export const LOOKS = {
   flack: { hair: '#c9c6cc', style: 'curly', beard: '#d6d2d2', glasses: '#17121c', top: '#5a3b3a', shirt: '#ffffff', tie: '#8a5a9a', coat: '#f2f5fb', legs: '#3b3550', shoes: '#2a1f26' },
   flackPj: { hair: '#c9c6cc', style: 'curly', beard: '#d6d2d2', glasses: '#17121c', top: '#5a86c8', stripes: '#9cc0f0', legs: '#5a86c8', shoes: '#8a5a3a' },
@@ -23,8 +24,9 @@ export const pixieRocket = dogs({ breed: 'pug', coat: '#e6c896', dark: '#c49c68'
 const load = async (u: string) => { const i = new Image(); i.src = u; await i.decode(); const c = document.createElement('canvas'); c.width = c.height = 48; c.getContext('2d')!.drawImage(i, 0, 0); return c; };
 const face = document.createElement.bind(document);
 const blank = () => { const c = face('canvas'); c.width = c.height = 48; return c; };
-export const faces = { flack: blank(), bentley: blank(), pixie: blank() };
-export async function loadFaces() { for (const [k, u] of Object.entries({ flack, bentley, pixie })) faces[k as keyof typeof faces].getContext('2d')!.drawImage(await load(u), 0, 0); }
+export const faces = { flack: flackStill, bentley: blank(), pixie: blank() };
+export async function loadFaces() { for (const [k, u] of Object.entries({ bentley, pixie })) faces[k as keyof typeof faces].getContext('2d')!.drawImage(await load(u), 0, 0); }
 /** Close-up of a sprite's head, for people without a photo. */
 export function closeup(img: HTMLCanvasElement, x = 10, y = 0, s = 24, bg = '#6a8ab8') { const c = blank(), g = c.getContext('2d')!; g.imageSmoothingEnabled = false; g.fillStyle = bg; g.fillRect(0, 0, 48, 48); g.drawImage(img, x, y, s, s, 0, 0, 48, 48); return c; }
+export const FLACK: Speaker = { name: 'DR. FLACK', face: flackStill, anim: flackAnim };
 export const who = (name: string, f?: HTMLCanvasElement, voice?: string): Speaker => ({ name, face: f, voice });

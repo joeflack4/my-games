@@ -91,3 +91,7 @@ Each push to `main` runs the tests, has the bot finish both games, then deploys 
 ## Known gaps
 
 Phone layouts were checked with emulated phones, not real ones, and there is no pause menu yet. Open questions are in [docs/questions.md](docs/questions.md), and the rest is in the [issues](https://github.com/joeflack4/my-games/issues).
+
+## Issues
+
+[Issues](https://github.com/joeflack4/my-games/issues). For Joe: the [board](https://jf4.dev/my-games-board), and the [private board](https://jf4.dev/my-games-private-board) with its [private repo](https://github.com/joeflack4/my-games-private) for security, accounts and hosting.
